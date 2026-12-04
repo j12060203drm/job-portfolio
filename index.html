@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>作品集</title>
+  <style>
+    :root { --ink: #1c2430; --muted: #5c6778; --line: #d5dbe3; --accent: #1f4e46; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      color: var(--ink);
+      background: #f4f6f8;
+      line-height: 1.6;
+    }
+    main { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: 0.06em; }
+    .lead { margin: 0 0 28px; color: var(--muted); }
+    section {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px 22px 8px;
+      margin-bottom: 20px;
+    }
+    h2 { margin: 0 0 4px; font-size: 20px; color: var(--accent); }
+    .meta { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    figure { margin: 0 0 16px; }
+    img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+    figcaption { margin-top: 6px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>作品集</h1>
+    <p class="lead">內部系統與日常作業工具。兩件都已實際使用。</p>
+
+    <section>
+      <h2>三小市集 · 食品效期追蹤</h2>
+      <p class="meta">Cloudflare Workers、TypeScript、D1、LINE Messaging API。每天台灣時間 10:00 提醒，訊息上可直接結案。</p>
+      <figure>
+        <img src="images/sanxiao-login.png" alt="食品效期系統的密碼登入畫面" />
+        <figcaption>密碼登入</figcaption>
+      </figure>
+      <figure>
+        <img src="images/sanxiao-list.jpg" alt="新增批次與待處理清單" />
+        <figcaption>登錄品名、數量、到期日，並列出待處理批次與剩餘天數</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>休假排班、教練排班</h2>
+      <p class="meta">HTML、Google Apps Script、Google 試算表。月曆勾選後寫回試算表。</p>
+      <figure>
+        <img src="images/schedule-leave.jpg" alt="2026 到 2027 休假排班月曆" />
+        <figcaption>休假排班：兩人月曆，並標上學校行事</figcaption>
+      </figure>
+      <figure>
+        <img src="images/schedule-coach.jpg" alt="教練時段排班畫面" />
+        <figcaption>教練排班：週一、週三、週五，每週最多三次、每天一次</figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>
