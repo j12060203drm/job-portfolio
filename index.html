@@ -3,18 +3,187 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>作品集</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>王資豪｜系統分析能力地圖</title>
+  <style>
+    :root {
+      --ink: #1c2430; --muted: #5c6778; --line: #d5dbe3; --accent: #1f4e46;
+      --s1: #2f6f62; --s2: #2b5c8a; --s3: #7a5a1e; --s4: #7b3b5a; --bg: #f6f8f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f4f6f8;
+      color: var(--ink);
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .page { max-width: 1400px; margin: 0 auto; padding: 28px 24px 40px; background: #fff; }
+
+    header { border-bottom: 3px solid var(--accent); padding-bottom: 10px; }
+    h1 { margin: 0; font-size: 30px; letter-spacing: 0.06em; }
+    h1 small { font-size: 17px; color: var(--accent); margin-left: 10px; letter-spacing: 0.04em; }
+    .tagline { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 18px 0 0; }
+    .stat { background: var(--bg); border-radius: 8px; padding: 12px; text-align: center; }
+    .stat b { display: block; font-size: 26px; color: var(--accent); line-height: 1.2; }
+    .stat span { color: var(--muted); font-size: 13px; }
+
+    h2 { margin: 24px 0 10px; font-size: 17px; color: var(--accent); letter-spacing: 0.08em; }
+    h2 em { font-style: normal; color: var(--muted); font-size: 13px; letter-spacing: 0; margin-left: 8px; font-weight: 400; }
+
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .stage-head { color: #fff; border-radius: 8px 8px 0 0; padding: 8px 12px; font-weight: 700; font-size: 16px; }
+    .stage-head small { display: block; font-weight: 400; font-size: 12.5px; opacity: 0.9; }
+    .stage-body { border: 1px solid var(--line); border-top: none; border-radius: 0 0 8px 8px; padding: 10px 12px; height: calc(100% - 58px); }
+    .s1 .stage-head { background: var(--s1); } .s2 .stage-head { background: var(--s2); }
+    .s3 .stage-head { background: var(--s3); } .s4 .stage-head { background: var(--s4); }
+    .ev { margin: 0 0 9px; padding: 0 0 9px; border-bottom: 1px dashed var(--line); }
+    .ev:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .ev b { display: block; font-size: 14.5px; }
+    .ev p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+    .src { display: inline-block; font-size: 11.5px; padding: 0 7px; border-radius: 9px; margin-left: 4px; font-weight: 400; vertical-align: 1px; color: #fff; }
+    .p-flower { background: #b0567c; } .p-game { background: #4f63a8; }
+    .p-portal { background: #3e8a7a; } .p-food { background: #b57a24; }
+
+    .bottom { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; }
+    .case { border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .step { background: var(--bg); border-radius: 6px; padding: 8px 10px; font-size: 13px; }
+    .step i { display: block; font-style: normal; font-weight: 700; margin-bottom: 2px; }
+    .s1t { color: var(--s1); } .s2t { color: var(--s2); } .s3t { color: var(--s3); } .s4t { color: var(--s4); }
+
+    .tech { display: grid; grid-template-columns: 90px 1fr; gap: 6px 10px; font-size: 13px; margin: 0; }
+    .tech dt { font-weight: 700; color: var(--accent); }
+    .tech dd { margin: 0; }
+    .chip { display: inline-block; border: 1px solid var(--line); border-radius: 10px; padding: 0 8px; margin: 0 4px 4px 0; background: #fff; }
+
+    .projects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .proj { border-top: 4px solid; border-radius: 6px; background: var(--bg); padding: 10px 12px; font-size: 13px; color: var(--ink); text-decoration: none; display: block; }
+    .proj b { display: block; font-size: 14.5px; margin-bottom: 2px; }
+    .proj span { color: var(--muted); }
+    .proj em { display: block; margin-top: 6px; font-style: normal; color: var(--accent); font-weight: 700; }
+    a.proj:hover { box-shadow: 0 0 0 1px var(--accent) inset; }
+    .proj.flower { border-color: #b0567c; } .proj.game { border-color: #4f63a8; }
+    .proj.portal { border-color: #3e8a7a; } .proj.food { border-color: #b57a24; }
+
+    .cta { margin-top: 28px; text-align: center; }
+    .cta a {
+      display: inline-block; padding: 14px 34px; border-radius: 10px;
+      background: var(--accent); color: #fff; text-decoration: none; font-size: 18px; font-weight: 700;
+    }
+    .cta a:hover { background: #163a34; }
+    .cta p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 1100px) {
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .flow, .projects { grid-template-columns: repeat(2, 1fr); }
+      .bottom { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page { padding: 20px 14px 32px; }
+      h1 { font-size: 24px; } h1 small { display: block; margin: 2px 0 0; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .flow, .projects, .steps { grid-template-columns: 1fr; }
+      .stage-body { height: auto; }
+    }
+  </style>
 </head>
 <body>
-  <main>
-    <h1>作品集</h1>
-    <p class="lead">選一項看畫面。</p>
-    <nav class="nav">
-      <a class="btn" href="game.html">遊戲會員網站<span>帳號、排行、圖鑑與推文上傳</span></a>
-      <a class="btn" href="sanxiao.html">三小市集<span>食品效期登錄，每天 LINE 提醒</span></a>
-      <a class="btn" href="schedule.html">排班表<span>休假月曆與教練時段</span></a>
-    </nav>
-  </main>
+<div class="page">
+
+  <header>
+    <h1>王資豪<small>系統分析能力地圖</small></h1>
+    <p class="tagline">把客戶與營運說不清楚的需求，變成工程做得出來、測試驗得過的規格；必要時自己做到上線。</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>1 份</b><span>客戶規格書 v1.0 已封版（19 章）</span></div>
+    <div class="stat"><b>1,800+</b><span>支營運規則腳本</span></div>
+    <div class="stat"><b>60+</b><span>張自行設計的資料表</span></div>
+    <div class="stat"><b>1,700+</b><span>位會員使用的網站</span></div>
+    <div class="stat"><b>4 套</b><span>真實上線或交付的系統</span></div>
+  </div>
+
+  <h2>我在每個階段做什麼<em>每一項都有對應的文件或程式</em></h2>
+  <div class="flow">
+    <section class="stage s1">
+      <div class="stage-head">① 需求釐清<small>聽懂要什麼、先不做什麼</small></div>
+      <div class="stage-body">
+        <div class="ev"><b>客戶訪談整理成規格<span class="src p-flower">花藝平台</span></b><p>把課程、電商、會員混在一起的需求，拆成 4 種商品類型與各自付款後的行為。</p></div>
+        <div class="ev"><b>建立業務詞彙表<span class="src p-food">食品效期</span></b><p>定義「批次、提醒日、已處理、報廢率」與應避免的詞，客戶與工程講同一種語言。</p></div>
+        <div class="ev"><b>明確寫下範圍外項目<span class="src p-food">食品效期</span></b><p>列出「刻意不做」的 8 項功能與理由，避免範圍膨脹。</p></div>
+        <div class="ev"><b>第一線蒐集使用者問題<span class="src p-game">遊戲營運</span></b><p>兼任客服，從玩家回報與卡關點出發，再和營運對齊要調的活動與數字。</p></div>
+      </div>
+    </section>
+
+    <section class="stage s2">
+      <div class="stage-head">② 規格設計<small>規則、例外、上限先定死</small></div>
+      <div class="stage-body">
+        <div class="ev"><b>狀態流程設計<span class="src p-flower">花藝平台</span></b><p>訂單：待付款 → 已付款 → 出貨中 → 已出貨 → 已完成，另有取消、退款分支；混合訂單規則明確。</p></div>
+        <div class="ev"><b>計價順序與防呆<span class="src p-flower">花藝平台</span></b><p>6 種優惠固定計算順序、可否併用開關、底價保護，避免折到趨近 0 元。</p></div>
+        <div class="ev"><b>商業數值參數化<span class="src p-game">遊戲營運</span></b><p>機率、上限、資格、次數、時限抽成設定，營運改需求只改參數，不重寫流程。</p></div>
+        <div class="ev"><b>資料表設計<span class="src p-portal">會員網站</span></b><p>16 張資料表，涵蓋帳號、信箱驗證、儲值審核、論壇、後台操作紀錄。</p></div>
+      </div>
+    </section>
+
+    <section class="stage s3">
+      <div class="stage-head">③ 決策與實作<small>比較方案、說清楚取捨</small></div>
+      <div class="stage-body">
+        <div class="ev"><b>技術方案比較與決策紀錄<span class="src p-food">食品效期</span></b><p>比較 3 種平台的排程精準度與成本，選定能準時 10:00 推播的方案；後續發現成本問題時正式推翻並記錄理由。</p></div>
+        <div class="ev"><b>跨廠商介接設計<span class="src p-flower">花藝平台</span></b><p>3 家金流統一介接；換金流商時「舊授權保留、新單走新家」，發票隨之切換並提醒字軌期別。</p></div>
+        <div class="ev"><b>分階段上線規劃<span class="src p-flower">花藝平台</span></b><p>切成 3 個開發階段，並列出 5 項主要技術風險。</p></div>
+        <div class="ev"><b>獨立開發到上線<span class="src p-portal">會員網站</span></b><p>Next.js、Prisma、MySQL、PM2 部署；需要時能自己把規格做成可運作的系統。</p></div>
+      </div>
+    </section>
+
+    <section class="stage s4">
+      <div class="stage-head">④ 驗收與維運<small>做對了沒、出事查得到</small></div>
+      <div class="stage-body">
+        <div class="ev"><b>情境式驗收表<span class="src p-food">食品效期</span></b><p>7 種情境逐一列「期望結果」與「實際結果」，包含設定漏掉時要故障而非公開。</p></div>
+        <div class="ev"><b>防重複與防濫用規則<span class="src p-game">遊戲營運</span></b><p>同一天不重複開獎、跨週不重複發獎、資料庫讀取失敗就拒絕進場，堵住刷獎漏洞。</p></div>
+        <div class="ev"><b>登入與操作稽核<span class="src p-portal">會員網站</span></b><p>失敗 5 次鎖 15 分鐘、IP 異常鎖 30 分鐘；後台每次修改都記錄修改前後與操作者。</p></div>
+        <div class="ev"><b>營運文件與監控<span class="src p-game">遊戲營運</span></b><p>換機操作說明、一鍵部署腳本；高價道具流轉自動推播到 Discord。</p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="bottom">
+    <div>
+      <h2>一條規則從需求走到驗收<em>範例：遊戲「每日公益抽獎」</em></h2>
+      <div class="case">
+        <div class="steps">
+          <div class="step"><i class="s1t">① 需求</i>每天一次全服抽獎，報名費集中成獎池，要公平、不能出錯。</div>
+          <div class="step"><i class="s2t">② 規則與例外</i>滿 11 人才開獎，95% 平分給 5 人、5% 公益；不足 11 人全額退款；滿 50 人加抽道具。</div>
+          <div class="step"><i class="s3t">③ 實作設計</i>每天 21:30 開獎；以「日期」作為唯一鍵，同一天不可能開兩次；伺服器漏開會自動補開。</div>
+          <div class="step"><i class="s4t">④ 驗收條件</i>10 人要退款、11 人要開獎、50 人要加抽；同一天觸發兩次只開一次；漏開的日子要補開。</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2>能溝通的技術範圍</h2>
+      <dl class="tech">
+        <dt>分析文件</dt><dd><span class="chip">需求規格書</span><span class="chip">詞彙表</span><span class="chip">狀態流程</span><span class="chip">決策紀錄</span><span class="chip">驗收表</span><span class="chip">操作說明</span></dd>
+        <dt>資料</dt><dd><span class="chip">SQL</span><span class="chip">MySQL</span><span class="chip">Cloudflare D1</span><span class="chip">Prisma</span><span class="chip">資料表設計</span><span class="chip">R</span><span class="chip">Excel</span></dd>
+        <dt>程式與部署</dt><dd><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Cloudflare Workers</span><span class="chip">PM2</span><span class="chip">Google Apps Script</span></dd>
+        <dt>串接</dt><dd><span class="chip">LINE Messaging API</span><span class="chip">金流／電子發票規劃</span><span class="chip">Email 寄送</span><span class="chip">Discord Webhook</span><span class="chip">排程</span></dd>
+      </dl>
+    </div>
+  </div>
+
+  <h2>證據來源</h2>
+  <div class="projects">
+    <div class="proj flower"><b>品牌線上課程與電商平台</b><span>客戶案｜需求規格書 v1.0 封版：19 章、11 項已確認決議、3 階段開發規劃、5 項技術風險</span></div>
+    <div class="proj game"><b>多人線上遊戲營運系統</b><span>5 人團隊｜技術兼客服｜1,800+ 支腳本、60+ 張資料表、15+ 套完整系統（抽獎、爬塔、商店、監控）</span></div>
+    <a class="proj portal" href="game.html"><b>遊戲會員網站</b><span>獨立開發上線｜1,700+ 位會員、23 個頁面、16 張資料表、玩家與管理者兩種權限</span><em>看畫面 →</em></a>
+    <a class="proj food" href="sanxiao.html"><b>食品效期 LINE 提醒</b><span>友善食農實體店面｜詞彙表、2 份決策紀錄、7 情境驗收表，已交付店家使用</span><em>看畫面 →</em></a>
+  </div>
+
+  <div class="cta">
+    <a href="projects.html">看所有作品畫面 →</a>
+    <p>遊戲會員網站、食品效期 LINE 提醒、排班表</p>
+  </div>
+</div>
 </body>
 </html>
