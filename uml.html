@@ -1,0 +1,334 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UML 系統分析圖｜王資豪</title>
+  <style>
+    :root { --ink: #1c2430; --muted: #5c6778; --line: #d5dbe3; --accent: #1f4e46; --bg: #f6f8f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f6f8; color: var(--ink); font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif; line-height: 1.6; }
+    main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+    .back { color: var(--accent); text-decoration: none; font-size: 14px; }
+    h1 { margin: 8px 0 4px; font-size: 30px; letter-spacing: 0.04em; }
+    .lead { margin: 0; color: var(--muted); }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+    .toc a { text-decoration: none; color: var(--accent); background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 4px 14px; font-size: 14px; }
+    section.diagram { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px; margin-top: 20px; }
+    h2 { margin: 0; font-size: 21px; color: var(--accent); }
+    h2 small { font-size: 14px; color: var(--muted); font-weight: 400; margin-left: 8px; }
+    .q { margin: 4px 0 14px; color: var(--muted); }
+    .mermaid, .figure { text-align: center; overflow-x: auto; padding: 8px 0; }
+    .figure img { max-width: 100%; height: auto; }
+    .points { margin: 10px 0 0; padding: 12px 16px 12px 34px; background: var(--bg); border-radius: 8px; font-size: 14.5px; }
+    .points li { margin: 3px 0; }
+    .gap { margin-top: 20px; background: #fff8e6; border: 1px solid #f0d58a; border-radius: 12px; padding: 16px 20px; }
+    .gap h2 { color: #8a6412; font-size: 18px; }
+    .gap p { margin: 6px 0 0; }
+    footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← SA 能力地圖</a>
+  <h1>UML 系統分析圖</h1>
+  <p class="lead">依真實專案繪製：花藝品牌「線上課程與電商平台」需求規格書（客戶案，已去識別化），以及已上線的「食品效期 LINE 提醒」系統。</p>
+  <nav class="toc">
+    <a href="#usecase">① 使用案例圖</a>
+    <a href="#activity">② 活動圖</a>
+    <a href="#sequence">③ 循序圖</a>
+    <a href="#class">④ 類別圖</a>
+    <a href="#state">⑤ 狀態圖</a>
+  </nav>
+
+  <section class="diagram" id="usecase">
+    <h2>① 使用案例圖<small>花藝線上課程與電商平台</small></h2>
+    <p class="q">這個系統有哪些角色？每個角色能做哪些事？</p>
+    <div class="figure"><img src="uml-usecase.svg" alt="花藝線上課程與電商平台的使用案例圖：訪客、會員、賣家與金流服務商四種角色及其使用案例" /></div>
+    <ul class="points">
+      <li>三類主要角色（訪客、會員、賣家）加上一個外部系統角色（金流服務商）；會員<b>一般化</b>自訪客，訪客能做的事會員都能做。</li>
+      <li>「結帳購買」一定會<b>包含</b>優惠計價與線上付款（«include»）；「使用折扣碼」是可選的<b>延伸</b>（«extend»）。</li>
+      <li>賣家的使用案例集中在「參數設定」，對應規格書原則：金額、天數、門檻一律由後台設定，不寫死在程式。</li>
+    </ul>
+  </section>
+
+  <section class="diagram" id="activity">
+    <h2>② 活動圖<small>結帳、付款到開通／出貨</small></h2>
+    <p class="q">一張訂單從送出結帳到完成，中間經過哪些步驟和判斷？</p>
+    <pre class="mermaid">
+flowchart TD
+  S(("　")):::start --> A["會員送出購物車結帳"]
+  A --> B["依固定順序計價<br/>原價 → 早鳥價 → 商品層優惠 → 訂閱者折扣 → 折扣碼 → 運費"]
+  B --> C{"折後金額<br/>低於底價？"}
+  C -- 是 --> C1["改以底價計算"]
+  C -- 否 --> D
+  C1 --> D["建立訂單（待付款）<br/>鎖定庫存"]
+  D --> E["導向目前啟用的金流服務商付款"]
+  E --> F{"付款結果"}
+  F -- 逾時或失敗 --> G["取消訂單<br/>釋放庫存"]
+  G --> X((("　"))):::finish
+  F -- 成功 --> H["接收付款回傳通知<br/>驗證簽章、冪等檢查"]
+  H --> I["開立電子發票<br/>（整張訂單合開一張）"]
+  I --> FK["依訂單內商品類型分流（可同時進行）"]:::bar
+  FK --> V["線上課程／訂閱<br/>立即開通觀看權限"]
+  FK --> O["線下課程<br/>完成報名、佔用名額"]
+  FK --> P["實體商品<br/>出貨、回填物流單號"]
+  V --> JN["全部完成"]:::bar
+  O --> JN
+  P --> JN
+  JN --> M["寄送交易通知信"]
+  M --> X2((("　"))):::finish
+
+  classDef start fill:#1c2430,stroke:#1c2430
+  classDef finish fill:#1c2430,stroke:#1c2430
+  classDef bar fill:#1c2430,stroke:#1c2430,color:#fff,font-size:12px
+    </pre>
+    <ul class="points">
+      <li>計價順序固定，並以<b>底價保護</b>避免多重優惠疊加後金額趨近於零。</li>
+      <li>下單即<b>鎖定庫存</b>、逾時未付自動釋放，防止超賣。</li>
+      <li>付款回傳可能重複送達，所以先做<b>冪等檢查</b>，避免重複開通或重複扣庫存。</li>
+      <li>混合訂單中，虛擬商品不會因為實體商品還沒出貨而延後開通。</li>
+    </ul>
+  </section>
+
+  <section class="diagram" id="sequence">
+    <h2>③ 循序圖<small>食品效期 LINE 提醒（已上線系統）</small></h2>
+    <p class="q">每天的提醒怎麼送出？使用者在 LINE 按下「已出貨」之後，系統之間怎麼傳遞訊息？</p>
+    <pre class="mermaid">
+sequenceDiagram
+  autonumber
+  participant Cron as 排程<br/>（每天 10:00）
+  participant W as Cloudflare Worker
+  participant DB as D1 資料庫
+  participant L as LINE 平台
+  actor U as 使用者（LINE App）
+
+  Note over Cron,W: 台灣時間 10:00 = UTC 02:00
+  Cron->>W: 觸發每日排程
+  W->>DB: 查詢已到提醒日、尚未處理的批次
+  DB-->>W: 批次清單（含已過期）
+  W->>L: 推播一則彙整卡片<br/>每批次附【已出貨】【報廢】按鈕
+  L-->>U: 顯示提醒卡片
+
+  U->>L: 按下【已出貨】
+  L->>W: POST /line/webhook<br/>postback：a=ship&id=N，附簽章
+  W->>W: 以 HMAC-SHA256 驗證簽章
+  alt 簽章不符
+    W-->>L: 401 拒絕
+  else 簽章正確
+    W->>W: 檢查是否為授權的使用者
+    alt 非授權使用者
+      W->>L: 回覆「沒有權限操作效期清單」
+    else 授權使用者
+      W->>DB: UPDATE 批次 SET 結果=已出貨<br/>WHERE id=N AND 尚未處理
+      alt 更新成功
+        DB-->>W: 回傳該批次資料
+        W->>L: 回覆「已出貨：品名 已結案」
+      else 已經處理過
+        DB-->>W: 無資料
+        W->>L: 回覆「這批已經處理過了」
+      end
+    end
+    L-->>U: 顯示回覆訊息
+  end
+    </pre>
+    <ul class="points">
+      <li>webhook 不受網站密碼保護，所以<b>簽章驗證</b>是唯一防線；另外只接受設定好的那位使用者操作。</li>
+      <li>結案用「<b>尚未處理才更新</b>」的條件式 UPDATE，重複按同一顆按鈕不會覆蓋原本的結果。</li>
+      <li>按鈕回覆使用 reply（不計入 LINE 免費額度），每日提醒只推播一則彙整訊息，每月約 30 則。</li>
+    </ul>
+  </section>
+
+  <section class="diagram" id="class">
+    <h2>④ 類別圖<small>花藝線上課程與電商平台（概念模型）</small></h2>
+    <p class="q">系統裡有哪些主要物件？彼此之間是什麼關係、數量對應如何？</p>
+    <pre class="mermaid">
+classDiagram
+  direction TB
+  class Member["會員"]
+  Member : +Email
+  Member : +行銷同意
+  Member : +發票資訊
+
+  class Order["訂單"]
+  Order : +狀態
+  Order : +小計
+  Order : +運費
+  Order : +應付金額
+  Order : +付款金流商
+
+  class OrderItem["訂單明細"]
+  OrderItem : +單價
+  OrderItem : +數量
+
+  class Sellable["可販售品項"]
+  &lt;&lt;abstract&gt;&gt; Sellable
+  Sellable : +名稱
+  Sellable : +價格
+
+  class SubscriptionPlan["訂閱方案"]
+  SubscriptionPlan : +週期長度
+  SubscriptionPlan : +試用期天數
+
+  class OnlineCourse["線上課程"]
+  OnlineCourse : +觀看方式
+  OnlineCourse : +單購觀看天數
+  OnlineCourse : +完課門檻
+
+  class OfflineSession["線下課程場次"]
+  OfflineSession : +日期時間
+  OfflineSession : +名額
+  OfflineSession : +報名截止日
+
+  class PhysicalProduct["實體商品"]
+  PhysicalProduct : +庫存
+  PhysicalProduct : +適用鑑賞期
+
+  class Chapter["章"]
+  class Lesson["節"]
+  Lesson : +影片
+
+  class Subscription["訂閱"]
+  Subscription : +起訖日
+  Subscription : +狀態
+  Subscription : +自動續訂
+  Subscription : +授權金流商
+
+  class CourseAccess["單購權限"]
+  CourseAccess : +開通日
+  CourseAccess : +到期日
+
+  class Invoice["電子發票"]
+  Invoice : +發票號碼
+  Invoice : +開票服務商
+
+  class Coupon["折扣碼"]
+  Coupon : +代碼
+  Coupon : +有效期間
+  Coupon : +每人使用上限
+
+  class PaymentGateway["金流介接層"]
+  &lt;&lt;interface&gt;&gt; PaymentGateway
+  PaymentGateway : +建立付款()
+  PaymentGateway : +定期定額續扣()
+  PaymentGateway : +退款()
+  PaymentGateway : +開立發票()
+  PaymentGateway : +驗證回傳通知()
+
+  class NewebPay["藍新轉接"]
+  class ECPay["綠界轉接"]
+  class PAYUNi["PAYUNi 轉接"]
+
+  Member "1" --> "*" Order : 下單
+  Order "1" *-- "1..*" OrderItem : 包含
+  OrderItem "*" --> "1" Sellable : 品項
+  Sellable <|-- SubscriptionPlan
+  Sellable <|-- OnlineCourse
+  Sellable <|-- OfflineSession
+  Sellable <|-- PhysicalProduct
+  OnlineCourse "1" *-- "*" Chapter
+  Chapter "1" *-- "*" Lesson
+  Member "1" --> "*" Subscription
+  Subscription "*" --> "1" SubscriptionPlan
+  Member "1" --> "*" CourseAccess
+  CourseAccess "*" --> "1" OnlineCourse
+  Order "1" --> "0..1" Invoice : 合開一張
+  Order "*" --> "0..1" Coupon : 使用
+  Order ..> PaymentGateway : 付款
+  Subscription ..> PaymentGateway : 續扣
+  PaymentGateway <|.. NewebPay
+  PaymentGateway <|.. ECPay
+  PaymentGateway <|.. PAYUNi
+    </pre>
+    <ul class="points">
+      <li>四種商品<b>繼承</b>同一個「可販售品項」，所以一張訂單能同時放課程、訂閱和實體商品。</li>
+      <li>三家金流各寫一支轉接程式，<b>實作</b>同一個介接層介面；日後新增第四家只要再加一支。</li>
+      <li>訂閱記錄自己的「授權金流商」，換金流商後既有訂閱仍由原金流商續扣（舊授權保留、新單走新家）。</li>
+      <li>課程、章、節是<b>組合</b>關係：刪除課程時，底下的章節也一起消失。</li>
+    </ul>
+  </section>
+
+  <section class="diagram" id="state">
+    <h2>⑤ 狀態圖<small>花藝平台訂單</small></h2>
+    <p class="q">一張訂單會有哪些狀態？什麼事件會讓它從一個狀態變成另一個？</p>
+    <pre class="mermaid">
+stateDiagram-v2
+  direction LR
+  state "待付款" as Pending
+  state "已付款" as Paid
+  state "出貨中" as Shipping
+  state "已出貨" as Shipped
+  state "已完成" as Done
+  state "已取消" as Cancelled
+  state "已退款" as Refunded
+
+  [*] --> Pending : 送出結帳／鎖定庫存
+  Pending --> Cancelled : 逾時未付／釋放庫存
+  Pending --> Paid : 付款成功（驗簽、冪等）
+  Paid --> Done : ［純虛擬訂單］
+  Paid --> Shipping : ［含實體商品］
+  Shipping --> Shipped : 全部出貨／回填物流單號
+  Shipped --> Done : 訂單結案
+  Paid --> Refunded : 退款成功
+  Done --> Refunded : 退款成功
+  Cancelled --> [*]
+  Done --> [*]
+  Refunded --> [*]
+
+  note right of Refunded
+    自動撤銷觀看權限
+    釋放線下課程名額
+    回補實體商品庫存
+    開立折讓或作廢發票
+  end note
+    </pre>
+    <ul class="points">
+      <li>純虛擬訂單付款後直接完成，不進入出貨狀態；含實體商品的訂單以出貨進度決定主狀態。</li>
+      <li>進入「已退款」時，系統必須自動連動四件事（右側註記），避免只退錢卻忘了收回權限或庫存。</li>
+    </ul>
+  </section>
+
+  <section class="gap">
+    <h2>畫圖時找到的規格缺口</h2>
+    <p>畫狀態圖時發現，規格書只寫了「另有已取消與已退款兩條分支」，但<b>沒有定義哪些狀態可以退款</b>：出貨中能不能退？部分出貨怎麼退？上圖先依常理畫出「已付款」和「已完成」兩條退款路徑，實務上會把這個問題帶回去和客戶確認，再更新規格書。</p>
+    <p>這也是我畫 UML 的主要目的：把文字規格轉成圖，<b>缺少的規則會變得很明顯</b>。</p>
+  </section>
+
+  <footer>以 Mermaid 撰寫並繪製。</footer>
+</main>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: "base",
+    securityLevel: "loose",
+    themeVariables: {
+      fontFamily: '"Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif',
+      fontSize: "15px",
+      primaryColor: "#e8f2ef",
+      primaryBorderColor: "#1f4e46",
+      primaryTextColor: "#1c2430",
+      lineColor: "#4b5b66",
+      secondaryColor: "#f6f8f7",
+      tertiaryColor: "#ffffff",
+      noteBkgColor: "#fff8e6",
+      noteBorderColor: "#d9b65c",
+      actorBkg: "#e8f2ef",
+      actorBorder: "#1f4e46",
+      clusterBkg: "#f8fbfa",
+      clusterBorder: "#1f4e46"
+    },
+    flowchart: { htmlLabels: true, curve: "basis" },
+    sequence: { mirrorActors: false, showSequenceNumbers: true }
+  });
+  const decode = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  const blocks = document.querySelectorAll("pre.mermaid");
+  for (let i = 0; i < blocks.length; i++) {
+    const { svg } = await mermaid.render(`uml-diagram-${i}`, decode(blocks[i].innerHTML));
+    blocks[i].innerHTML = svg;
+  }
+  document.body.dataset.rendered = "1";
+</script>
+</body>
+</html>
