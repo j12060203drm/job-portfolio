@@ -22,9 +22,6 @@
     .figure img { max-width: 100%; height: auto; }
     .points { margin: 10px 0 0; padding: 12px 16px 12px 34px; background: var(--bg); border-radius: 8px; font-size: 14.5px; }
     .points li { margin: 3px 0; }
-    .gap { margin-top: 20px; background: #fff8e6; border: 1px solid #f0d58a; border-radius: 12px; padding: 16px 20px; }
-    .gap h2 { color: #8a6412; font-size: 18px; }
-    .gap p { margin: 6px 0 0; }
     footer { margin-top: 24px; color: var(--muted); font-size: 13px; }
   </style>
 </head>
@@ -286,12 +283,6 @@ stateDiagram-v2
       <li>純虛擬訂單付款後直接完成，不進入出貨狀態；含實體商品的訂單以出貨進度決定主狀態。</li>
       <li>進入「已退款」時，系統必須自動連動四件事（右側註記），避免只退錢卻忘了收回權限或庫存。</li>
     </ul>
-  </section>
-
-  <section class="gap">
-    <h2>畫圖時找到的規格缺口</h2>
-    <p>畫狀態圖時發現，規格書只寫了「另有已取消與已退款兩條分支」，但<b>沒有定義哪些狀態可以退款</b>：出貨中能不能退？部分出貨怎麼退？上圖先依常理畫出「已付款」和「已完成」兩條退款路徑，實務上會把這個問題帶回去和客戶確認，再更新規格書。</p>
-    <p>這也是我畫 UML 的主要目的：把文字規格轉成圖，<b>缺少的規則會變得很明顯</b>。</p>
   </section>
 
   <footer>以 Mermaid 撰寫並繪製。</footer>
